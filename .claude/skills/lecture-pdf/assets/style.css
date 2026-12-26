@@ -10,6 +10,8 @@ h2 { font-size: 15pt; margin: 16pt 0 1pt; color: #2f5d8a; }
 h3 { font-size: 12.5pt; margin: 14pt 0 4pt; }
 ul, ol { margin: 0 0 3pt; }
 h2 + ul, h2 + ol, h2 + table { margin-top: 5pt; }
+/* «Частые ошибки», «Вопросы для самопроверки» — целиком на одной странице */
+h2 + ul, h2 + ol { break-inside: avoid; }
 /* отступ сверху, а не снизу: высокий показатель степени в первой строке страницы
    иначе печатается обрезком внизу предыдущей */
 p { margin: 0 0 3pt; padding-top: 5pt; }
@@ -31,3 +33,16 @@ img, svg { max-width: 100%; }
 p.sources { font-size: 9pt; line-height: 1.4; color: #666; break-before: avoid; }
 /* выносная формула не отрывается от вводной фразы */
 p:has(> .katex-display) { break-before: avoid; }
+/* чертёж отдельной строкой */
+p:has(> img:only-child) { text-align: center; }
+p:has(+ p > img:only-child) { break-after: avoid; }
+
+/* дроби в соседних строках не касаются друг друга */
+.katex .mfrac { display: inline-block; padding: 2pt 0; }
+.katex .vlist .mfrac, .katex-display .mfrac { display: inline; padding: 0; }
+
+.example { break-inside: avoid; }
+
+/* таблица и подводка к ней — на одной странице */
+table { break-inside: avoid; }
+p:has(+ table) { break-after: avoid; }

@@ -29,19 +29,25 @@ function build(source) {
   const pdf = md.replace(/\.md$/, ".pdf");
   const errors = [];
 
-  const body = execFileSync("pandoc", ["-f", "gfm+tex_math_dollars", "-t", "html", "--math-method=katex", md], {
+  const body = execFileSync("pandoc", ["-f", "gfm+tex_math_dollars+hard_line_breaks", "-t", "html", "--math-method=katex", md], {
     encoding: "utf8",
   })
     .replace(/<span\s+class="math (inline|display)">([\s\S]*?)<\/span>/g, (_, mode, raw) => {
       const tex = unescapeHtml(raw);
       try {
         // strict: "ignore" — кириллица внутри \text{} допустима
-        return katex.renderToString(tex, { displayMode: mode === "display", output: "html", strict: "ignore" });
+        // \displaystyle: дроби в строке печатаются в полный размер, иначе показатели в них не прочитать
+        const source = mode === "display" ? tex : `\\displaystyle ${tex}`;
+        return katex.renderToString(source, { displayMode: mode === "display", output: "html", strict: "ignore" }) + (mode === "display" ? "<!--block-->" : "");
       } catch (e) {
         errors.push(`${tex}\n    ${e.message}`);
         return "";
       }
     })
+    // выносная формула — отдельный блок, перенос строки после неё дал бы пустую строку
+    .replace(/<!--block-->\s*<br\s*\/?>/g, "")
+    // разобранный пример не разрывается между страницами
+    .replace(/<h2[^>]*>Пример \d[\s\S]*?(?=<h2|$)/g, (example) => `<section class="example">${example}</section>`)
     .replace(/<p>(?=Источники?:)/g, '<p class="sources">');
   if (errors.length) throw new Error(`ошибки в формулах:\n  ${errors.join("\n  ")}`);
 

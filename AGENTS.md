@@ -56,7 +56,7 @@ grep -rniE 'solutions|ответ:' topics/*/tasks.md   # ничего не до�
 
 ## PDF
 
-PDF из лекции собирает скилл `lecture-pdf` (`.claude/skills/lecture-pdf`). Файл лежит рядом с исходником: `theory.md` → `theory.pdf`. После правки `.md` пересобери PDF и закоммить их вместе.
+PDF из материалов темы собирает скилл `lecture-pdf` (`.claude/skills/lecture-pdf`): из `theory.md`, `practice.md` и `tasks.md`. Файл лежит рядом с исходником: `theory.md` → `theory.pdf`. После правки `.md` пересобери PDF и закоммить их вместе.
 
 ## Git
 
