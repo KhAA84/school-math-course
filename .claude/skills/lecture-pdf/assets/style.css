@@ -1,0 +1,33 @@
+@page {
+  size: A4;
+  margin: 18mm 17mm 20mm;
+  @bottom-center { content: counter(page) " / " counter(pages); font: 9pt Helvetica, Arial, sans-serif; color: #777; }
+}
+body { font: 11.5pt/1.43 "Helvetica Neue", Helvetica, Arial, sans-serif; color: #1c1c1c; margin: 0; }
+h1, h2, h3 { line-height: 1.25; break-after: avoid; }
+h1 { font-size: 21pt; margin: 0 0 12pt; padding-bottom: 6pt; border-bottom: 2pt solid #2f5d8a; }
+h2 { font-size: 15pt; margin: 16pt 0 1pt; color: #2f5d8a; }
+h3 { font-size: 12.5pt; margin: 14pt 0 4pt; }
+ul, ol { margin: 0 0 3pt; }
+h2 + ul, h2 + ol, h2 + table { margin-top: 5pt; }
+/* отступ сверху, а не снизу: высокий показатель степени в первой строке страницы
+   иначе печатается обрезком внизу предыдущей */
+p { margin: 0 0 3pt; padding-top: 5pt; }
+li > p { margin: 0; padding-top: 0; }
+ul, ol { padding-left: 20pt; }
+li { margin-bottom: 3pt; }
+p { break-inside: avoid; }
+a { color: #2f5d8a; text-decoration: none; }
+table { border-collapse: collapse; margin: 6pt 0 12pt; }
+th, td { border: 0.6pt solid #b9c3cd; padding: 5pt 9pt; text-align: left; vertical-align: middle; }
+th { background: #eaf0f6; }
+thead { display: table-header-group; }
+tr, img, svg, .katex-display { break-inside: avoid; }
+img, svg { max-width: 100%; }
+.katex { font-size: 1.08em; }
+.katex-display { margin: 2pt 0 5pt; }
+.katex .mark { font: 11.5pt "Helvetica Neue", Helvetica, Arial, sans-serif; }
+/* абзац со ссылками на источники — мельче основного текста */
+p.sources { font-size: 9pt; line-height: 1.4; color: #666; break-before: avoid; }
+/* выносная формула не отрывается от вводной фразы */
+p:has(> .katex-display) { break-before: avoid; }
