@@ -41,7 +41,7 @@ uv run --no-project --with sympy python solutions/01-chisla-drobi-procenty/check
 ## Лицензия
 
 - Материалы курса — [CC BY-SA 4.0](LICENSE): можно использовать и менять, указывая автора (KhAA84) и сохраняя ту же лицензию.
-- Код (`solutions/*/check.py` и `.claude/skills/lecture-pdf/`) — [MIT](LICENSE-CODE).
+- Код (`tools/`, скрипты `solutions/*/*.py` и `.claude/skills/lecture-pdf/`) — [MIT](LICENSE-CODE).
 - KaTeX в `.claude/skills/lecture-pdf/assets/katex/` — библиотека сторонних авторов под [лицензией MIT](.claude/skills/lecture-pdf/assets/katex/LICENSE).
 
 Проект не связан с ФИПИ и Рособрнадзором.
